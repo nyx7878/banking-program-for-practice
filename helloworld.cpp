@@ -6,7 +6,7 @@
 using namespace std;
 
 double deposit(double money);
-double withdraw(double money);
+double withdraw(double total);
 void balance(double total);
 
 int main()
@@ -19,7 +19,7 @@ int main()
     do
     {
 
-        cout<< "what would you like to do: \n\n";
+        cout<< "\nwhat would you like to do: \n\n";
         cout<< "1. Deposit money\n";
         cout<< "2. Withdraw money\n";
         cout<< "3. Check balance";
@@ -38,7 +38,7 @@ int main()
 
             case 2: 
 
-                    total= total + withdraw(money);
+                    total= total + withdraw(total);
                     break;
 
             case 3: 
@@ -59,7 +59,7 @@ int main()
 
     } while(yesno != 'N' &&  yesno != 'n');
 
-    cout<< "your total saving is RM" << total;
+    cout<< "\nyour total saving is RM" << total;
 
     return 0;
 }
@@ -102,42 +102,46 @@ double deposit(double money)
      return money= money + totaladded;
 }
 
-double withdraw(double money)
+double withdraw(double total)
 {
 
     double subtractamount, totalsubtracted= 0;
     char yesno;
 
-    cout<< "Amount to withdraw: RM";
-    cin>> subtractamount;
-
-    totalsubtracted= totalsubtracted - subtractamount;
-
-    cout<< "\nDo you want to withdraw money again?\n";
-    cout<< "Yes(Y) or No(N): ";
-    cin>> yesno;
-
-    if(yesno == 'y' || yesno == 'Y')
+    do
     {
 
-        while(yesno != 'n' && yesno != 'N')
+        cout<< "Amount to withdraw: RM";
+        cin>> subtractamount;
+
+        if(subtractamount > total)
         {
 
-            cout<< "\nAmount to withdraw: RM";
-            cin>> subtractamount;
-
-            totalsubtracted= totalsubtracted - subtractamount;
+            cout<< "\nInsufficient balance to withdraw\n";
 
             cout<< "\nDo you want to withdraw money again?\n";
             cout<< "Yes(Y) or No(N): ";
-
             cin>> yesno;
 
         }
 
-    }
+        else if(subtractamount <= total)
+        {
+
+            totalsubtracted= totalsubtracted - subtractamount;
+            total= total - subtractamount;
+
+            cout<< "\nDo you want to withdraw money again?\n";
+            cout<< "Yes(Y) or No(N): ";
+            cin>> yesno;
+            
+        }
     
-    return money= money + totalsubtracted;
+
+
+    } while (yesno != 'n' && yesno != 'N');
+
+    return totalsubtracted;
 
 }
 
